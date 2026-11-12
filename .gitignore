@@ -1,6 +1,6 @@
 # Files to ignore by git
 #
-# Version: 20260604
+# Version: 20261031
 
 # Generic auto-generated build files
 *~
@@ -149,6 +149,7 @@ stamp-h[1-9]
 /tests/smdev_test_string
 /tests/smdev_test_support
 /tests/smdev_test_track_value
+/tests/test_inputs_*.at
 /tests/test_library
 /tests/test_manpages
 /tests/test_python_module
