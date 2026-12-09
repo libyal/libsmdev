@@ -149,6 +149,7 @@ stamp-h[1-9]
 /tests/smdev_test_string
 /tests/smdev_test_support
 /tests/smdev_test_track_value
+/tests/smdev_test_usb
 /tests/test_inputs_*.at
 /tests/test_library
 /tests/test_manpages

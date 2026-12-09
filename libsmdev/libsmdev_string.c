@@ -25,10 +25,6 @@
 #include "libsmdev_libcerror.h"
 #include "libsmdev_string.h"
 
-#if defined( _cplusplus )
-extern "C" {
-#endif
-
 /* Copies and trims the string from the byte stream
  * Returns the number of bytes copied or -1 on error
  */
@@ -40,9 +36,9 @@ ssize_t libsmdev_string_trim_copy_from_byte_stream(
          libcerror_error_t **error )
 {
 	static char *function   = "libsmdev_string_trim_copy_from_byte_stream";
-        size_t string_iterator  = 0;
-        ssize_t first_character = 0;
-        ssize_t last_character  = 0;
+	size_t string_iterator  = 0;
+	ssize_t first_character = 0;
+	ssize_t last_character  = 0;
 
 	if( string == NULL )
 	{

@@ -31,4 +31,4 @@ SETUP_HELPER_FUNCTIONS
 
 RUN_TEST_BINARIES(
   [SKIP_LIBRARY_TESTS],
-  [ata error handle notify optical_disc scsi sector_range string support track_value])
+  [ata error handle notify optical_disc scsi sector_range string support track_value usb])

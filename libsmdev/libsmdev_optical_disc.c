@@ -35,8 +35,8 @@
 #include "libsmdev_libcfile.h"
 #include "libsmdev_libcnotify.h"
 #include "libsmdev_optical_disc.h"
-#include "libsmdev_sector_range.h"
 #include "libsmdev_scsi.h"
+#include "libsmdev_sector_range.h"
 #include "libsmdev_track_value.h"
 
 #if defined( HAVE_LINUX_CDROM_H )
@@ -322,7 +322,8 @@ int libsmdev_optical_disc_get_table_of_contents_ioctl(
 			 " (offset: %" PRIu32 ")\n",
 			 offset );
 		}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 		if( entry_index > first_entry )
 		{
 			if( ( offset < last_track_offset )
@@ -441,13 +442,13 @@ int libsmdev_optical_disc_get_table_of_contents_ioctl(
 		toc_entry.cdte_format = CDROM_LBA;
 
 		read_count = libcfile_file_io_control_read(
-			      device_file,
-			      CDROMREADTOCENTRY,
-			      NULL,
-			      0,
-			      (uint8_t *) &toc_entry,
-			      sizeof( struct cdrom_tocentry ),
-			      error );
+		              device_file,
+		              CDROMREADTOCENTRY,
+		              NULL,
+		              0,
+		              (uint8_t *) &toc_entry,
+		              sizeof( struct cdrom_tocentry ),
+		              error );
 
 		if( read_count == -1 )
 		{
@@ -531,7 +532,8 @@ int libsmdev_optical_disc_get_table_of_contents_ioctl(
 				 " (offset: %" PRIu32 ")\n\n",
 				 offset );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			if( ( offset < last_track_offset )
 			 || ( offset < last_session_offset ) )
 			{
@@ -758,8 +760,8 @@ int libsmdev_optical_disc_get_table_of_contents_scsi(
 		if( toc_data_size > 1024 )
 		{
 			reallocation = memory_reallocate(
-					toc_data,
-					sizeof( uint8_t ) * toc_data_size );
+			                toc_data,
+			                sizeof( uint8_t ) * toc_data_size );
 
 			if( reallocation == NULL )
 			{
@@ -806,10 +808,9 @@ int libsmdev_optical_disc_get_table_of_contents_scsi(
 			}
 		}
 	}
-	toc_data_size = (size_t) read_count;
-
-	if( toc_data_size > 4 )
+	if( read_count > 4 )
 	{
+		toc_data_size = (size_t) read_count;
 #if defined( HAVE_DEBUG_OUTPUT )
 		if( libcnotify_verbose != 0 )
 		{
@@ -839,7 +840,7 @@ int libsmdev_optical_disc_get_table_of_contents_scsi(
 		toc_entries     = &( toc_data[ 4 ] );
 		toc_data_offset = 4;
 
-		while( toc_data_offset < (size_t) toc_data_size )
+		while( ( toc_data_offset + 11 ) <= toc_data_size )
 		{
 #if defined( HAVE_DEBUG_OUTPUT )
 			if( libcnotify_verbose != 0 )
@@ -942,13 +943,14 @@ int libsmdev_optical_disc_get_table_of_contents_scsi(
 				libcnotify_printf(
 				 "\n" );
 			}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 			if( ( toc_entries[ 3 ] <= 0x63 )
 			 || ( toc_entries[ 3 ] == 0xb0 ) )
 			{
 				if( track_number >= first_track_number )
 				{
-			 		if( toc_entries[ 3 ] == 0xb0 )
+					if( toc_entries[ 3 ] == 0xb0 )
 					{
 						track_offset = lead_out_offset;
 					}
@@ -974,7 +976,7 @@ int libsmdev_optical_disc_get_table_of_contents_scsi(
 
 						goto on_error;
 					}
-			 		if( toc_entries[ 3 ] == 0xa2 )
+					if( toc_entries[ 3 ] == 0xa2 )
 					{
 						if( track_number != last_track_number )
 						{
@@ -1111,7 +1113,7 @@ int libsmdev_optical_disc_get_table_of_contents_scsi(
 				}
 				last_track_offset = track_offset;
 
-			 	if( toc_entries[ 3 ] != 0xb0 )
+				if( toc_entries[ 3 ] != 0xb0 )
 				{
 					track_number = toc_entries[ 3 ];
 				}

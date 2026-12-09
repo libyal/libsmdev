@@ -60,9 +60,9 @@ DISTCLEANFILES = \
 	config.log \
 	libsmdev.pc \
 	libsmdev.spec \
+	po/Makevars \
 	Makefile \
-	Makefile.in \
-	po/Makevars
+	Makefile.in
 
 pkgconfigdir = $(libdir)/pkgconfig
 

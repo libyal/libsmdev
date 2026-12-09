@@ -101,5 +101,5 @@ PyObject *pysmdev_handle_get_offset(
 }
 #endif
 
-#endif
+#endif /* !defined( _PYSMDEV_HANDLE_H ) */
 

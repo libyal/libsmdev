@@ -23,7 +23,8 @@
 #include <memory.h>
 #include <types.h>
 
-/* Needed for _IOW amd _IOWR */
+/* Needed for _IOW and _IOWR
+ */
 #if defined( HAVE_SYS_IOCTL_H )
 #include <sys/ioctl.h>
 #endif
@@ -224,9 +225,9 @@ int libsmdev_usb_test(
 	return( 1 );
 }
 
-#endif /* #if defined( USBDEVFS_CONNECTINFO ) */
+#endif /* defined( USBDEVFS_CONNECTINFO ) */
 
-#ifdef TODO_TEST
+#if defined( TODO_TEST )
 
 /* Sends a USB control command to the file descriptor
  * Returns 1 if successful or -1 on error
@@ -263,7 +264,7 @@ int libsmdev_usb_test(
 	return( 1 );
 }
 
-#endif /* TODO_TEST */
+#endif /* defined( TODO_TEST ) */
 
-#endif
+#endif /* defined( HAVE_LINUX_USB_CH9_H ) */
 

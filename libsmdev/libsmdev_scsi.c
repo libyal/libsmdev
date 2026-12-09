@@ -215,7 +215,7 @@ int libsmdev_scsi_ioctrl(
      size_t request_data_size,
      libcerror_error_t **error )
 {
-	uint8_t *ioctrl_request    = 0;
+	uint8_t *ioctrl_request    = NULL;
 	static char *function      = "libsmdev_scsi_ioctrl";
 	size_t ioctrl_request_size = 0;
 	ssize_t read_count         = 0;
@@ -308,7 +308,7 @@ on_error:
 		memory_free(
 		 ioctrl_request );
 	}
-	return( 1 );
+	return( -1 );
 }
 
 /* Sends a SCSI inquiry to the file descriptor
@@ -978,7 +978,7 @@ int libsmdev_scsi_get_bus_type(
 	if( libcnotify_verbose != 0 )
 	{
 		libcnotify_printf(
-		 "%s: SCSI_IOCTL_PROBE_HOST (length: %d): %s\n",
+		 "%s: SCSI_IOCTL_PROBE_HOST (length: %" PRIzu "): %s\n",
 		 function,
 		 sg_probe_host_length,
 		 sg_probe_host.buffer );
@@ -1002,16 +1002,16 @@ int libsmdev_scsi_get_bus_type(
 				*bus_type = LIBSMDEV_BUS_TYPE_ATA;
 			}
 			else if( narrow_string_compare(
-				  sg_probe_host.buffer,
-				  "pata",
-				  4 ) == 0 )
+			          sg_probe_host.buffer,
+			          "pata",
+			          4 ) == 0 )
 			{
 				*bus_type = LIBSMDEV_BUS_TYPE_ATA;
 			}
 			else if( narrow_string_compare(
-				  sg_probe_host.buffer,
-				  "sata",
-				  4 ) == 0 )
+			          sg_probe_host.buffer,
+			          "sata",
+			          4 ) == 0 )
 			{
 				*bus_type = LIBSMDEV_BUS_TYPE_ATA;
 			}

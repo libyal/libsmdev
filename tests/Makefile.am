@@ -35,7 +35,8 @@ check_PROGRAMS = \
 	smdev_test_sector_range \
 	smdev_test_string \
 	smdev_test_support \
-	smdev_test_track_value
+	smdev_test_track_value \
+	smdev_test_usb
 
 smdev_test_ata_SOURCES = \
 	smdev_test_ata.c \
@@ -101,6 +102,7 @@ smdev_test_optical_disc_SOURCES = \
 	smdev_test_libcfile.h \
 	smdev_test_libsmdev.h \
 	smdev_test_macros.h \
+	smdev_test_memory.c smdev_test_memory.h \
 	smdev_test_optical_disc.c \
 	smdev_test_unused.h
 
@@ -156,6 +158,7 @@ smdev_test_support_SOURCES = \
 	smdev_test_libcerror.h \
 	smdev_test_libsmdev.h \
 	smdev_test_macros.h \
+	smdev_test_memory.c smdev_test_memory.h \
 	smdev_test_support.c \
 	smdev_test_unused.h
 
@@ -172,6 +175,22 @@ smdev_test_track_value_SOURCES = \
 	smdev_test_unused.h
 
 smdev_test_track_value_LDADD = \
+	../libsmdev/libsmdev.la \
+	@LIBCERROR_LIBADD@
+
+smdev_test_usb_SOURCES = \
+	smdev_test_libcerror.h \
+	smdev_test_libcfile.h \
+	smdev_test_libsmdev.h \
+	smdev_test_macros.h \
+	smdev_test_unused.h \
+	smdev_test_usb.c
+
+smdev_test_usb_LDADD = \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
 	../libsmdev/libsmdev.la \
 	@LIBCERROR_LIBADD@
 

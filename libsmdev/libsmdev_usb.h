@@ -55,7 +55,7 @@ int libsmdev_usb_test(
      libcfile_file_t *device_file,
      libcerror_error_t **error );
 
-#endif
+#endif /* defined( HAVE_LINUX_USB_CH9_H ) */
 
 #if defined( __cplusplus )
 }

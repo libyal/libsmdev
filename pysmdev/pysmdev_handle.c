@@ -45,7 +45,8 @@ PyMethodDef pysmdev_handle_object_methods[] = {
 	  "\n"
 	  "Signals the handle to abort the current activity." },
 
-	/* Functions to access the media data */
+	/* Functions to access the media data
+	 */
 
 	{ "open",
 	  (PyCFunction) pysmdev_handle_open,
@@ -103,7 +104,8 @@ PyMethodDef pysmdev_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves the current offset within the media data." },
 
-	/* Some Pythonesque aliases */
+	/* Some Pythonesque aliases
+	 */
 
 	{ "read",
 	  (PyCFunction) pysmdev_handle_read_buffer,
@@ -133,7 +135,8 @@ PyMethodDef pysmdev_handle_object_methods[] = {
 	  "\n"
 	  "Retrieves the current offset within the media data." },
 
-	/* Functions to access the metadata */
+	/* Functions to access the metadata
+	 */
 
 	{ "get_media_size",
 	  (PyCFunction) pysmdev_handle_get_media_size,
@@ -493,7 +496,7 @@ PyObject *pysmdev_handle_open(
 	if( result == -1 )
 	{
 		PyErr_Format(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type unicode.",
 		 function );
 
@@ -516,7 +519,7 @@ PyObject *pysmdev_handle_open(
 
 		result = libsmdev_handle_open_wide(
 		          pysmdev_handle->handle,
-	                  filename_wide,
+		          filename_wide,
 		          LIBSMDEV_OPEN_READ,
 		          &error );
 
@@ -541,16 +544,16 @@ PyObject *pysmdev_handle_open(
 		}
 #if PY_MAJOR_VERSION >= 3
 		filename_narrow = PyBytes_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 #else
 		filename_narrow = PyString_AsString(
-				   utf8_string_object );
+		                   utf8_string_object );
 #endif
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libsmdev_handle_open(
 		          pysmdev_handle->handle,
-	                  filename_narrow,
+		          filename_narrow,
 		          LIBSMDEV_OPEN_READ,
 		          &error );
 
@@ -558,7 +561,8 @@ PyObject *pysmdev_handle_open(
 
 		Py_DecRef(
 		 utf8_string_object );
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 		if( result != 1 )
 		{
 			pysmdev_error_raise(
@@ -581,17 +585,17 @@ PyObject *pysmdev_handle_open(
 
 #if PY_MAJOR_VERSION >= 3
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyBytes_Type );
+	          string_object,
+	          (PyObject *) &PyBytes_Type );
 #else
 	result = PyObject_IsInstance(
-		  string_object,
-		  (PyObject *) &PyString_Type );
+	          string_object,
+	          (PyObject *) &PyString_Type );
 #endif
 	if( result == -1 )
 	{
 		pysmdev_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if string object is of type string.",
 		 function );
 
@@ -603,16 +607,16 @@ PyObject *pysmdev_handle_open(
 
 #if PY_MAJOR_VERSION >= 3
 		filename_narrow = PyBytes_AsString(
-				   string_object );
+		                   string_object );
 #else
 		filename_narrow = PyString_AsString(
-				   string_object );
+		                   string_object );
 #endif
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libsmdev_handle_open(
 		          pysmdev_handle->handle,
-	                  filename_narrow,
+		          filename_narrow,
 		          LIBSMDEV_OPEN_READ,
 		          &error );
 
@@ -1173,7 +1177,7 @@ PyObject *pysmdev_handle_seek_offset(
 
 	Py_END_ALLOW_THREADS
 
- 	if( offset == -1 )
+	if( offset == -1 )
 	{
 		pysmdev_error_raise(
 		 error,

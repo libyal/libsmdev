@@ -38,3 +38,7 @@ Test:
 * see `git log' for more recent change log
 * Created initial version based on earlier media input/output code
 
+20261207
+* fixed 1-byte over-read of the filename in libsmdev_handle_open() and libsmdev_handle_open_wide()
+* fixed leak of the filename in libsmdev_handle_free() when the filename was set on an unopened handle
+* improved unit test coverage of the handle and sector_range types

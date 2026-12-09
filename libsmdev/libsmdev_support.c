@@ -187,7 +187,8 @@ int libsmdev_check_device(
 
 		goto on_error;
 	}
-/* TODO check if file is directory or FIFO */
+	/* TODO check if file is directory or FIFO
+	 */
 	if( libcfile_file_initialize(
 	     &file,
 	     error ) != 1 )
@@ -229,7 +230,7 @@ int libsmdev_check_device(
 		 "%s: unable to determine if file is a device.",
 		 function );
 
-		return( -1 );
+		goto on_error;
 	}
 	if( libcfile_file_close(
 	     file,
@@ -364,7 +365,7 @@ int libsmdev_check_device(
 
 #else
 #error Missing check device function
-#endif
+#endif /* defined( WINAPI ) */
 
 #if defined( HAVE_WIDE_CHARACTER_TYPE )
 
@@ -431,7 +432,8 @@ int libsmdev_check_device_wide(
 
 		goto on_error;
 	}
-/* TODO check if file is directory or FIFO */
+	/* TODO check if file is directory or FIFO
+	 */
 	if( libcfile_file_open_wide(
 	     file,
 	     filename,
@@ -460,7 +462,7 @@ int libsmdev_check_device_wide(
 		 "%s: unable to determine if file is a device.",
 		 function );
 
-		return( -1 );
+		goto on_error;
 	}
 	if( libcfile_file_close(
 	     file,
@@ -654,14 +656,28 @@ int libsmdev_check_device_wide(
 
 		return( -1 );
 	}
+	if( memory_set(
+	     &file_statistics,
+	     0,
+	     sizeof( struct stat ) ) == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_MEMORY,
+		 LIBCERROR_MEMORY_ERROR_SET_FAILED,
+		 "%s: unable to clear file statistics.",
+		 function );
+
+		memory_free(
+		 narrow_filename );
+
+		return( -1 );
+	}
 	/* Do not use open() here since we do not want to block opening a FIFO/pipe
 	 */
 	result = stat(
 	          narrow_filename,
 	          &file_statistics );
-
-	memory_free(
-	 narrow_filename );
 
 	if( result != 0 )
 	{
@@ -674,7 +690,7 @@ int libsmdev_check_device_wide(
 				 LIBCERROR_IO_ERROR_ACCESS_DENIED,
 				 "%s: access denied to file: %" PRIs_SYSTEM ".",
 				 function,
-				 filename );
+				 narrow_filename );
 
 				break;
 
@@ -685,7 +701,7 @@ int libsmdev_check_device_wide(
 				 LIBCERROR_IO_ERROR_INVALID_RESOURCE,
 				 "%s: no such file: %" PRIs_SYSTEM ".",
 				 function,
-				 filename );
+				 narrow_filename );
 
 				break;
 
@@ -697,11 +713,16 @@ int libsmdev_check_device_wide(
 				 errno,
 				 "%s: unable to stat file: %" PRIs_SYSTEM ".",
 				 function,
-				 filename );
+				 narrow_filename );
+
+				memory_free(
+				 narrow_filename );
 
 				return( -1 );
 		}
 	}
+	memory_free(
+	 narrow_filename );
 	if( S_ISBLK( file_statistics.st_mode )
 	 || S_ISCHR( file_statistics.st_mode ) )
 	{
@@ -712,7 +733,7 @@ int libsmdev_check_device_wide(
 
 #else
 #error Missing check device wide function
-#endif
+#endif /* defined( WINAPI ) */
 
 #endif /* defined( HAVE_WIDE_CHARACTER_TYPE ) */
 

@@ -2,7 +2,7 @@ AC_PREREQ([2.71])
 
 AC_INIT(
   [libsmdev],
-  [20261112],
+  [20261207],
   [https://github.com/libyal/libsmdev/issues])
 
 AC_CONFIG_SRCDIR(
@@ -27,10 +27,10 @@ AC_PROG_MAKE_SET
 AC_PROG_INSTALL
 
 dnl Check for libtool
-AC_SUBST(LIBTOOL_DEPS)
+AC_SUBST([LIBTOOL_DEPS])
 
 dnl Check for pkg-config
-AC_PATH_PROG(PKGCONFIG,[pkg-config])
+AC_PATH_PROG([PKGCONFIG], [pkg-config])
 
 dnl Support of internationalization (i18n)
 AM_GNU_GETTEXT([external])

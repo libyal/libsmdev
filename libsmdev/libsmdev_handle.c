@@ -364,7 +364,7 @@ int libsmdev_handle_free(
      libcerror_error_t **error )
 {
 	libsmdev_internal_handle_t *internal_handle = NULL;
-	static char *function                       = "libsmdev_internal_handle_free";
+	static char *function                       = "libsmdev_handle_free";
 	int result                                  = 1;
 
 	if( handle == NULL )
@@ -397,6 +397,14 @@ int libsmdev_handle_free(
 
 				result = -1;
 			}
+		}
+		if( internal_handle->filename != NULL )
+		{
+			memory_free(
+			 internal_handle->filename );
+
+			internal_handle->filename      = NULL;
+			internal_handle->filename_size = 0;
 		}
 		*handle = NULL;
 
@@ -600,7 +608,7 @@ int libsmdev_handle_open(
 	if( libsmdev_handle_set_filename(
 	     handle,
 	     filename,
-	     filename_length + 1,
+	     filename_length,
 	     error ) != 1 )
 	{
 		libcerror_error_set(
@@ -673,7 +681,8 @@ int libsmdev_handle_open(
 
 		goto on_error;
 	}
-	else if( result != 0 )
+	else if( ( result != 0 )
+	      && ( ( access_flags & LIBSMDEV_ACCESS_FLAG_WRITE ) == 0 ) )
 	{
 		if( libcfile_file_set_block_size(
 		     internal_handle->device_file,
@@ -846,7 +855,7 @@ int libsmdev_handle_open_wide(
 	if( libsmdev_handle_set_filename_wide(
 	     handle,
 	     filename,
-	     filename_length + 1,
+	     filename_length,
 	     error ) != 1 )
 	{
 		libcerror_error_set(
@@ -919,7 +928,8 @@ int libsmdev_handle_open_wide(
 
 		goto on_error;
 	}
-	else if( result != 0 )
+	else if( ( result != 0 )
+	      && ( ( access_flags & LIBSMDEV_ACCESS_FLAG_WRITE ) == 0 ) )
 	{
 		if( libcfile_file_set_block_size(
 		     internal_handle->device_file,
@@ -1270,10 +1280,10 @@ ssize_t libsmdev_handle_read_buffer(
 		}
 #endif
 		read_count = libcfile_file_read_buffer_with_error_code(
-			      internal_handle->device_file,
-			      &( buffer[ buffer_offset ] ),
-			      read_size,
-			      &error_code,
+		              internal_handle->device_file,
+		              &( buffer[ buffer_offset ] ),
+		              read_size,
+		              &error_code,
 		              error );
 
 		if( read_count == -1 )
@@ -1349,19 +1359,19 @@ ssize_t libsmdev_handle_read_buffer(
 						if( ( error != NULL )
 						 && ( *error != NULL ) )
 						{
-					                libcnotify_print_error_backtrace(
-					                 *error );
+							libcnotify_print_error_backtrace(
+							 *error );
 						}
 					}
 #endif
-                			libcerror_error_free(
-		        	         error );
+					libcerror_error_free(
+					 error );
 
 					current_offset = libcfile_file_seek_offset(
-							  internal_handle->device_file,
-							  0,
-							  SEEK_CUR,
-							  error );
+					                  internal_handle->device_file,
+					                  0,
+					                  SEEK_CUR,
+					                  error );
 
 					if( current_offset == -1 )
 					{
@@ -1959,7 +1969,8 @@ int libsmdev_handle_get_filename_size(
 	}
 #else
 	*filename_size = internal_handle->filename_size;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -2068,7 +2079,8 @@ int libsmdev_handle_get_filename(
 	}
 #else
 	narrow_filename_size = internal_handle->filename_size;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	if( filename_size < narrow_filename_size )
 	{
 		libcerror_error_set(
@@ -2150,7 +2162,8 @@ int libsmdev_handle_get_filename(
 		return( -1 );
 	}
 	filename[ internal_handle->filename_size - 1 ] = 0;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -2287,7 +2300,8 @@ int libsmdev_handle_set_filename(
 	}
 #else
 	internal_handle->filename_size = filename_length + 1;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	internal_handle->filename = system_string_allocate(
 	                             internal_handle->filename_size );
 
@@ -2384,7 +2398,8 @@ int libsmdev_handle_set_filename(
 		return( -1 );
 	}
 	internal_handle->filename[ filename_length ] = 0;
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -2493,7 +2508,8 @@ int libsmdev_handle_get_filename_size_wide(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -2602,7 +2618,8 @@ int libsmdev_handle_get_filename_wide(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	if( filename_size < wide_filename_size )
 	{
 		libcerror_error_set(
@@ -2684,7 +2701,8 @@ int libsmdev_handle_get_filename_wide(
 
 		return( -1 );
 	}
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
+
 	return( 1 );
 }
 
@@ -3012,7 +3030,7 @@ int libsmdev_internal_handle_determine_media_information(
 		goto on_error;
 	}
 #if defined( WINAPI )
-	if( memset(
+	if( memory_set(
 	     &query,
 	     0,
 	     sizeof( STORAGE_PROPERTY_QUERY ) ) == NULL )
@@ -3045,7 +3063,7 @@ int libsmdev_internal_handle_determine_media_information(
 		 LIBCERROR_ERROR_DOMAIN_IO,
 		 LIBCERROR_IO_ERROR_IOCTL_FAILED,
 		 "%s: unable to query device for: IOCTL_STORAGE_QUERY_PROPERTY.",
-			 function );
+		 function );
 
 #if defined( HAVE_DEBUG_OUTPUT )
 		if( libcnotify_verbose != 0 )
@@ -3061,6 +3079,9 @@ int libsmdev_internal_handle_determine_media_information(
 		libcerror_error_free(
 		 error );
 
+		memory_free(
+		 response );
+
 		return( 0 );
 	}
 	if( (size_t) ( (STORAGE_DESCRIPTOR_HEADER *) response )->Size > response_size )
@@ -3069,7 +3090,7 @@ int libsmdev_internal_handle_determine_media_information(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
-		 "%s: response buffer too small.\n",
+		 "%s: response buffer too small.",
 		 function );
 
 		goto on_error;
@@ -3088,14 +3109,14 @@ int libsmdev_internal_handle_determine_media_information(
 		if( ( (STORAGE_DEVICE_DESCRIPTOR *) response )->VendorIdOffset > 0 )
 		{
 			string_length = narrow_string_length(
-					 (char *) &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->VendorIdOffset ] ) );
+			                 (char *) &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->VendorIdOffset ] ) );
 
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->vendor,
-				  64,
-				  &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->VendorIdOffset ] ),
-				  string_length,
-				  error );
+			          internal_handle->vendor,
+			          64,
+			          &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->VendorIdOffset ] ),
+			          string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3126,14 +3147,14 @@ int libsmdev_internal_handle_determine_media_information(
 		if( ( (STORAGE_DEVICE_DESCRIPTOR *) response )->ProductIdOffset > 0 )
 		{
 			string_length = narrow_string_length(
-					 (char *) &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->ProductIdOffset ] ) );
+			                 (char *) &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->ProductIdOffset ] ) );
 
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->model,
-				  64,
-				  &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->ProductIdOffset ] ),
-				  string_length,
-				  error );
+			          internal_handle->model,
+			          64,
+			          &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->ProductIdOffset ] ),
+			          string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3164,14 +3185,14 @@ int libsmdev_internal_handle_determine_media_information(
 		if( ( (STORAGE_DEVICE_DESCRIPTOR *) response )->SerialNumberOffset > 0 )
 		{
 			string_length = narrow_string_length(
-					 (char *) &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->SerialNumberOffset ] ) );
+			                 (char *) &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->SerialNumberOffset ] ) );
 
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->serial_number,
-				  64,
-				  &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->SerialNumberOffset ] ),
-				  string_length,
-				  error );
+			          internal_handle->serial_number,
+			          64,
+			          &( response[ ( (STORAGE_DEVICE_DESCRIPTOR *) response )->SerialNumberOffset ] ),
+			          string_length,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3330,12 +3351,12 @@ int libsmdev_internal_handle_determine_media_information(
 	else if( result != 0 )
 	{
 		response_count = libsmdev_scsi_inquiry(
-				  internal_handle->device_file,
-				  0x00,
-				  0x00,
-				  response,
-				  response_size,
-				  error );
+		                  internal_handle->device_file,
+		                  0x00,
+		                  0x00,
+		                  response,
+		                  response_size,
+		                  error );
 
 		if( response_count == -1 )
 		{
@@ -3360,7 +3381,8 @@ int libsmdev_internal_handle_determine_media_information(
 			libcerror_error_free(
 			 error );
 		}
-/* TODO handle garbarge return ? */
+		/* TODO handle garbage return ?
+		 */
 		if( response_count >= 5 )
 		{
 			internal_handle->removable   = ( response[ 1 ] & 0x80 ) >> 7;
@@ -3396,11 +3418,11 @@ int libsmdev_internal_handle_determine_media_information(
 			}
 #endif
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->vendor,
-				  64,
-				  &( response[ 8 ] ),
-				  15 - 8,
-				  error );
+			          internal_handle->vendor,
+			          64,
+			          &( response[ 8 ] ),
+			          15 - 8,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3431,11 +3453,11 @@ int libsmdev_internal_handle_determine_media_information(
 		if( response_count >= 32 )
 		{
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->model,
-				  64,
-				  &( response[ 16 ] ),
-				  31 - 16,
-				  error );
+			          internal_handle->model,
+			          64,
+			          &( response[ 16 ] ),
+			          31 - 16,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3464,12 +3486,12 @@ int libsmdev_internal_handle_determine_media_information(
 			}
 		}
 		response_count = libsmdev_scsi_inquiry(
-				  internal_handle->device_file,
-				  0x01,
-				  0x80,
-				  response,
-				  response_size,
-				  error );
+		                  internal_handle->device_file,
+		                  0x01,
+		                  0x80,
+		                  response,
+		                  response_size,
+		                  error );
 
 		if( response_count == -1 )
 		{
@@ -3506,11 +3528,11 @@ int libsmdev_internal_handle_determine_media_information(
 			}
 #endif
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->serial_number,
-				  64,
-				  &( response[ 4 ] ),
-				  response_count - 4,
-				  error );
+			          internal_handle->serial_number,
+			          64,
+			          &( response[ 4 ] ),
+			          response_count - 4,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3539,7 +3561,8 @@ int libsmdev_internal_handle_determine_media_information(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_SCSI_SG_H ) */
+
 #if defined( HDIO_GET_IDENTITY )
 	if( internal_handle->bus_type == LIBSMDEV_BUS_TYPE_ATA )
 	{
@@ -3562,11 +3585,11 @@ int libsmdev_internal_handle_determine_media_information(
 		else if( result != 0 )
 		{
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->serial_number,
-				  64,
-				  device_configuration.serial_no,
-				  20,
-				  error );
+			          internal_handle->serial_number,
+			          64,
+			          device_configuration.serial_no,
+			          20,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3594,11 +3617,11 @@ int libsmdev_internal_handle_determine_media_information(
 				internal_handle->serial_number[ 0 ] = 0;
 			}
 			result = libsmdev_string_trim_copy_from_byte_stream(
-				  internal_handle->model,
-				  64,
-				  device_configuration.model,
-				  40,
-				  error );
+			          internal_handle->model,
+			          64,
+			          device_configuration.model,
+			          40,
+			          error );
 
 			if( result == -1 )
 			{
@@ -3647,7 +3670,8 @@ int libsmdev_internal_handle_determine_media_information(
 #endif
 		}
 	}
-#endif
+#endif /* defined( HDIO_GET_IDENTITY ) */
+
 #if defined( HAVE_LINUX_CDROM_H )
 	if( internal_handle->device_type == 0x05 )
 	{
@@ -3668,7 +3692,8 @@ int libsmdev_internal_handle_determine_media_information(
 			goto on_error;
 		}
 	}
-#endif
+#endif /* defined( HAVE_LINUX_CDROM_H ) */
+
 /* Disabled for now
 	if( libsmdev_scsi_get_identifier(
 	     internal_handle->device_file,
@@ -3722,7 +3747,8 @@ int libsmdev_internal_handle_determine_media_information(
 	}
 #endif
 */
-#endif
+#endif /* defined( WINAPI ) */
+
 	internal_handle->media_information_set = 1;
 
 	memory_free(
@@ -4064,8 +4090,10 @@ int libsmdev_handle_get_bytes_per_sector(
 
 	libsmdev_internal_handle_t *internal_handle = NULL;
 	static char *function                       = "libsmdev_handle_get_bytes_per_sector";
-	ssize_t read_count                          = 0;
 
+#if defined( WINAPI ) || defined( BLKSSZGET ) || defined( DIOCGSECTORSIZE ) || defined( DKIOCGETBLOCKSIZE )
+	ssize_t read_count                          = 0;
+#endif
 #if defined( WINAPI )
 	uint32_t error_code                         = 0;
 
@@ -4328,22 +4356,11 @@ int libsmdev_handle_get_bytes_per_sector(
 		{
 			internal_handle->bytes_per_sector_set = 1;
 		}
-#endif
+#endif /* defined( WINAPI ) */
 	}
 	if( internal_handle->bytes_per_sector_set == 0 )
 	{
-#if defined( BLKSSZGET ) || defined( DKIOCGETBLOCKSIZE ) || defined( DIOCGSECTORSIZE ) || defined( WINAPI )
 		return( 0 );
-#else
-		libcerror_error_set(
-		 error,
-		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-		 LIBCERROR_RUNTIME_ERROR_UNSUPPORTED_VALUE,
-		 "%s: unsupported platform.",
-		 function );
-
-		return( -1 );
-#endif
 	}
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )

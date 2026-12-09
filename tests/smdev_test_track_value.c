@@ -469,6 +469,64 @@ int smdev_test_track_value_set(
 	          track_value,
 	          0,
 	          64,
+	          LIBSMDEV_TRACK_TYPE_UNKNOWN,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_AUDIO,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2352 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_CDG,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2448 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
 	          LIBSMDEV_TRACK_TYPE_MODE1_2048,
 	          &error );
 
@@ -480,6 +538,158 @@ int smdev_test_track_value_set(
 	SMDEV_TEST_ASSERT_IS_NULL(
 	 "error",
 	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2048 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_MODE1_2352,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2352 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_MODE2_2048,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2048 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_MODE2_2324,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2324 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_MODE2_2336,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2336 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_MODE2_2352,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2352 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_CDI_2336,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2336 );
+
+	result = libsmdev_track_value_set(
+	          track_value,
+	          0,
+	          64,
+	          LIBSMDEV_TRACK_TYPE_CDI_2352,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT32(
+	 "track_value->bytes_per_sector",
+	 track_value->bytes_per_sector,
+	 (uint32_t) 2352 );
 
 	/* Test error cases
 	 */
@@ -761,6 +971,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBSMDEV_DLL_IMPORT ) */
+#endif
 }
 

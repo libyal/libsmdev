@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBSMDEV_OPTICAL_DISK_H )
-#define _LIBSMDEV_OPTICAL_DISK_H
+#if !defined( _LIBSMDEV_OPTICAL_DISC_H )
+#define _LIBSMDEV_OPTICAL_DISC_H
 
 #include <common.h>
 #include <types.h>
@@ -56,5 +56,5 @@ int libsmdev_optical_disc_get_table_of_contents_scsi(
 }
 #endif
 
-#endif /* !defined( _LIBSMDEV_OPTICAL_DISK_H ) */
+#endif /* !defined( _LIBSMDEV_OPTICAL_DISC_H ) */
 

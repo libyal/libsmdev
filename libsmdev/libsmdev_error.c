@@ -77,7 +77,7 @@ int libsmdev_error_sprint(
  */
 int libsmdev_error_backtrace_fprint(
      libsmdev_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

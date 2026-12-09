@@ -86,6 +86,27 @@ int smdev_test_string_trim_copy_from_byte_stream(
 	 compare_result,
 	 0 );
 
+	result = libsmdev_string_trim_copy_from_byte_stream(
+	          string,
+	          32,
+	          (uint8_t *) "   ",
+	          3,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_SSIZE(
+	 "result",
+	 result,
+	 (ssize_t) 1 );
+
+	SMDEV_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	SMDEV_TEST_ASSERT_EQUAL_UINT8(
+	 "string[ 0 ]",
+	 string[ 0 ],
+	 0 );
+
 	/* Test error cases
 	 */
 	result = libsmdev_string_trim_copy_from_byte_stream(
@@ -164,6 +185,27 @@ int smdev_test_string_trim_copy_from_byte_stream(
 	libcerror_error_free(
 	 &error );
 
+	/* Test string buffer too small
+	 */
+	result = libsmdev_string_trim_copy_from_byte_stream(
+	          string,
+	          2,
+	          byte_stream,
+	          7,
+	          &error );
+
+	SMDEV_TEST_ASSERT_EQUAL_SSIZE(
+	 "result",
+	 result,
+	 (ssize_t) -1 );
+
+	SMDEV_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	return( 1 );
 
 on_error:
@@ -207,6 +249,6 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBSMDEV_DLL_IMPORT ) */
+#endif
 }
 

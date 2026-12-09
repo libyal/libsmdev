@@ -85,7 +85,12 @@ int libsmdev_track_value_initialize(
 		 "%s: unable to clear track value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *track_value );
+
+		*track_value = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 

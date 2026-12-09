@@ -115,7 +115,7 @@ int info_handle_initialize(
 		return( -1 );
 	}
 	*info_handle = memory_allocate_structure(
-			info_handle_t );
+	                info_handle_t );
 
 	if( *info_handle == NULL )
 	{
@@ -140,7 +140,12 @@ int info_handle_initialize(
 		 "%s: unable to clear info handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *info_handle );
+
+		*info_handle = NULL;
+
+		return( -1 );
 	}
 	if( libsmdev_handle_initialize(
 	     &( ( *info_handle )->input_handle ),
@@ -693,12 +698,12 @@ int info_handle_device_fprint(
 	 "\n" );
 
 	result = libsmdev_handle_get_utf8_information_value(
-		  info_handle->input_handle,
-		  (uint8_t *) "vendor",
-		  6,
-		  media_information_value,
-		  64,
-		  error );
+	          info_handle->input_handle,
+	          (uint8_t *) "vendor",
+	          6,
+	          media_information_value,
+	          64,
+	          error );
 
 	if( result == -1 )
 	{
@@ -721,12 +726,12 @@ int info_handle_device_fprint(
 	 (char *) media_information_value );
 
 	result = libsmdev_handle_get_utf8_information_value(
-		  info_handle->input_handle,
-		  (uint8_t *) "model",
-		  5,
-		  media_information_value,
-		  64,
-		  error );
+	          info_handle->input_handle,
+	          (uint8_t *) "model",
+	          5,
+	          media_information_value,
+	          64,
+	          error );
 
 	if( result == -1 )
 	{
@@ -749,12 +754,12 @@ int info_handle_device_fprint(
 	 (char *) media_information_value );
 
 	result = libsmdev_handle_get_utf8_information_value(
-		  info_handle->input_handle,
-		  (uint8_t *) "serial_number",
-		  13,
-		  media_information_value,
-		  64,
-		  error );
+	          info_handle->input_handle,
+	          (uint8_t *) "serial_number",
+	          13,
+	          media_information_value,
+	          64,
+	          error );
 
 	if( result == -1 )
 	{

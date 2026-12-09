@@ -19,8 +19,8 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#if !defined( _LIBSMDEV_DEFINIONS_H )
-#define _LIBSMDEV_DEFINIONS_H
+#if !defined( _LIBSMDEV_DEFINITIONS_H )
+#define _LIBSMDEV_DEFINITIONS_H
 
 #include <libsmdev/types.h>
 
@@ -93,7 +93,7 @@ enum LIBSMDEV_TRACK_TYPES
 	LIBSMDEV_TRACK_TYPE_MODE2_2336,
 	LIBSMDEV_TRACK_TYPE_MODE2_2352,
 	LIBSMDEV_TRACK_TYPE_CDI_2336,
-	LIBSMDEV_TRACK_TYPE_CDI_2352,
+	LIBSMDEV_TRACK_TYPE_CDI_2352
 };
 
 #endif /* !defined( _LIBSMDEV_DEFINITIONS_H ) */
